@@ -36,8 +36,8 @@ public class BloodAltarPatternItem extends Item {
     private static final String TAG_DRAIN_RATE = "DrainRate";
 
     /*
-     * Старый тег оставляем только для очистки старых шаблонов.
-     * Новые шаблоны его больше не пишут и код его больше не использует.
+     * The legacy tag is kept only to clear old patterns.
+     * New patterns no longer write it and the code no longer reads it.
      */
     private static final String TAG_CRAFT_TIME_TICKS = "CraftTimeTicks";
 

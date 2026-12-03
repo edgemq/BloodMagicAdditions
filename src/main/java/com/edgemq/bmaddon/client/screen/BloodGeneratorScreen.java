@@ -22,16 +22,16 @@ public class BloodGeneratorScreen extends AbstractContainerScreen<BloodGenerator
     private static final int GUI_WIDTH = 212;
 
     /*
-     * Важно:
-     * У твоей текстуры служебная полоска крови лежит внизу, начиная примерно с y = 186.
-     * Поэтому фон GUI рисуем только до 186, иначе эта полоска появляется снизу экрана.
+     * Important:
+     * The texture keeps a helper blood strip at the bottom, starting around y = 186.
+     * The GUI background is therefore drawn only up to 186, otherwise that strip shows below the screen.
      */
     private static final int GUI_HEIGHT = 186;
 
     private static final int GUI_OFFSET_X = -10;
 
     /*
-     * Строка крови на GUI:
+     * Blood bar on the GUI:
      * x: 45 -> 175
      * y: 77 -> 83
      */
@@ -41,16 +41,16 @@ public class BloodGeneratorScreen extends AbstractContainerScreen<BloodGenerator
     private static final int BLOOD_BAR_AREA_HEIGHT = 6;
 
     /*
-     * Иконка крови стоит вплотную слева от заполнения.
-     * Значит общий индикатор начинается на 5 пикселей левее строки крови.
+     * The blood icon sits right next to the left of the fill,
+     * so the whole indicator starts 5 pixels left of the blood bar.
      */
     private static final int BLOOD_INDICATOR_X = 41;
     private static final int BLOOD_INDICATOR_Y = 78;
 
     /*
-     * Источник индикатора в текстуре:
-     * иконка крови: x 0..4
-     * заполнение крови: x 5..133
+     * Indicator source in the texture:
+     * blood icon: x 0..4
+     * blood fill: x 5..133
      */
     private static final int BLOOD_INDICATOR_TEXTURE_U = 0;
     private static final int BLOOD_INDICATOR_TEXTURE_V = 186;

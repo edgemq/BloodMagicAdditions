@@ -1,0 +1,58 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "bmaddon_me_automation",
+  "description": "book.bmaddon.guide.bmaddon_me_automation.blood_patterns.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "bmaddon:blood_altar_pattern"
+  },
+  "name": "book.bmaddon.guide.bmaddon_me_automation.blood_patterns.name",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.bmaddon.guide.bmaddon_me_automation.blood_patterns.intro.text",
+      "use_markdown_in_title": false,
+      "title": "book.bmaddon.guide.bmaddon_me_automation.blood_patterns.intro.title"
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "bmaddon:blood_altar_pattern",
+      "text": "",
+      "title1": "",
+      "title2": ""
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.bmaddon.guide.bmaddon_me_automation.blood_patterns.encode.text",
+      "use_markdown_in_title": false,
+      "title": "book.bmaddon.guide.bmaddon_me_automation.blood_patterns.encode.title"
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 2,
+  "x": 4,
+  "y": 0,
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "bmaddon_me_automation/blood_assembler",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ]
+}

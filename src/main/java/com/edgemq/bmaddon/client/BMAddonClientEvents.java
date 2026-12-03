@@ -1,6 +1,10 @@
 package com.edgemq.bmaddon.client;
 
 import appeng.init.client.InitScreens;
+import appeng.items.storage.BasicStorageCell;
+import com.edgemq.bmaddon.registry.BMAddonCells;
+import net.minecraft.util.FastColor;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import com.edgemq.bmaddon.BMAddon;
 import com.edgemq.bmaddon.client.render.BloodAltarAssemblerRenderer;
 import com.edgemq.bmaddon.client.screen.BloodAltarAssemblerScreen;
@@ -35,6 +39,21 @@ public final class BMAddonClientEvents {
     );
     public static final ModelResourceLocation BLOOD_ALTAR_ASSEMBLER_LIGHTS_MODEL_LOCATION =
             ModelResourceLocation.standalone(BLOOD_ALTAR_ASSEMBLER_LIGHTS_MODEL);
+
+    /**
+     * The cell LED (layer 1) is tinted by fill state, like AE2 cells.
+     * Item colors are ARGB here, so the color is made opaque the same way AE2 does it;
+     * without that the whole cell renders fully transparent.
+     */
+    @SubscribeEvent
+    public static void onRegisterItemColors(RegisterColorHandlersEvent.Item event) {
+        for (BMAddonCells.CellEntry entry : BMAddonCells.entries()) {
+            event.register(
+                    (stack, tintIndex) -> FastColor.ARGB32.opaque(BasicStorageCell.getColor(stack, tintIndex)),
+                    entry.cell().get()
+            );
+        }
+    }
 
     @SubscribeEvent
     public static void onRegisterAdditionalModels(ModelEvent.RegisterAdditional event) {

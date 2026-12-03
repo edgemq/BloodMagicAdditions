@@ -6,6 +6,7 @@ import com.edgemq.bmaddon.item.BloodAltarParallelCardItem;
 import com.edgemq.bmaddon.item.BloodAltarPatternItem;
 import com.edgemq.bmaddon.item.BloodAltarTierCardItem;
 import com.edgemq.bmaddon.item.BloodMagicSpeedCardItem;
+import com.edgemq.bmaddon.item.CraftRequirementItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -75,6 +76,12 @@ public final class BMAddonItems {
             () -> new BloodMagicSpeedCardItem(new Item.Properties())
     );
 
+    /** Internal marker for the AE2 crafting plan, not shown in the creative tab. */
+    public static final DeferredHolder<Item, Item> CRAFT_REQUIREMENT = ITEMS.register(
+            "craft_requirement",
+            () -> new CraftRequirementItem(new Item.Properties())
+    );
+
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN_TAB = CREATIVE_MODE_TABS.register(
             "main",
             () -> CreativeModeTab.builder()
@@ -89,6 +96,14 @@ public final class BMAddonItems {
                         output.accept(BLOOD_ALTAR_TIER_CARD_4.get());
                         output.accept(BLOOD_ALTAR_PARALLEL_CARD.get());
                         output.accept(BLOOD_MAGIC_SPEED_CARD.get());
+
+                        for (BMAddonCells.CellEntry entry : BMAddonCells.entries()) {
+                            output.accept(entry.component().get());
+                        }
+
+                        for (BMAddonCells.CellEntry entry : BMAddonCells.entries()) {
+                            output.accept(entry.cell().get());
+                        }
                     })
                     .build()
     );
@@ -118,6 +133,7 @@ public final class BMAddonItems {
     }
 
     public static void register(IEventBus eventBus) {
+        BMAddonCells.init();
         ITEMS.register(eventBus);
         CREATIVE_MODE_TABS.register(eventBus);
     }

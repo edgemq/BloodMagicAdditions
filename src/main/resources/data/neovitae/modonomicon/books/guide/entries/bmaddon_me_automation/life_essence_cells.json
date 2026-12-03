@@ -1,0 +1,59 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "bmaddon_me_automation",
+  "description": "book.bmaddon.guide.bmaddon_me_automation.life_essence_cells.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "bmaddon:life_essence_storage_cell_1m"
+  },
+  "name": "book.bmaddon.guide.bmaddon_me_automation.life_essence_cells.name",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.bmaddon.guide.bmaddon_me_automation.life_essence_cells.intro.text",
+      "use_markdown_in_title": false,
+      "title": "book.bmaddon.guide.bmaddon_me_automation.life_essence_cells.intro.title"
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "bmaddon:cells/life_essence_cell_component_1m",
+      "text": "",
+      "title1": "",
+      "title2": "",
+      "recipe_id_2": "bmaddon:cells/life_essence_storage_cell_1m"
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": false,
+      "text": "book.bmaddon.guide.bmaddon_me_automation.life_essence_cells.tiers.text",
+      "use_markdown_in_title": false,
+      "title": ""
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 5,
+  "x": 0,
+  "y": 2,
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "bmaddon_me_automation/blood_generator",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ]
+}

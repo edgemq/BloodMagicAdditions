@@ -16,9 +16,9 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 
 public class BloodGeneratorMenu extends AbstractContainerMenu {
     /*
-     * Эти координаты отвечают именно за предметы в слотах.
-     * GUI-текстура двигается в BloodGeneratorScreen через leftPos,
-     * а предметы относительно GUI двигаются здесь.
+     * These coordinates position the items in the slots.
+     * The GUI texture is offset in BloodGeneratorScreen via leftPos,
+     * while items are positioned relative to the GUI here.
      */
     private static final int PLAYER_INVENTORY_X = 26;
     private static final int PLAYER_INVENTORY_Y = 104;

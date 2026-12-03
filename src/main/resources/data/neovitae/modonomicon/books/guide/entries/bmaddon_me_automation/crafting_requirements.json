@@ -1,0 +1,47 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "bmaddon_me_automation",
+  "description": "book.bmaddon.guide.bmaddon_me_automation.crafting_requirements.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "bmaddon:craft_requirement"
+  },
+  "name": "book.bmaddon.guide.bmaddon_me_automation.crafting_requirements.name",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.bmaddon.guide.bmaddon_me_automation.crafting_requirements.intro.text",
+      "use_markdown_in_title": false,
+      "title": "book.bmaddon.guide.bmaddon_me_automation.crafting_requirements.intro.title"
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": false,
+      "text": "book.bmaddon.guide.bmaddon_me_automation.crafting_requirements.more.text",
+      "use_markdown_in_title": false,
+      "title": ""
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 4,
+  "x": 4,
+  "y": 2,
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "bmaddon_me_automation/assembler_upgrades",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ]
+}
