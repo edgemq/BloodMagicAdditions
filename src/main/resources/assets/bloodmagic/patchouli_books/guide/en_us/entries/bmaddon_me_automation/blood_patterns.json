@@ -1,0 +1,20 @@
+{
+  "name": "Blood Patterns",
+  "icon": "bmaddon:blood_altar_pattern",
+  "category": "bloodmagic:bmaddon_me_automation",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(item)Blood Patterns$() replace normal processing patterns for Blood Magic recipes.$(br2)Put a blank Blood Pattern in the output slot of a $(item)Pattern Encoding Terminal$(), set the terminal to $(thing)Processing$() mode and lay out the recipe: for the altar a single input item and the result, for the alchemy table up to six inputs and the result."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "bmaddon:blood_altar_pattern"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Press $(thing)Encode$(). If the inputs and output match an existing altar or alchemy table recipe, the pattern becomes a Blood Pattern linked to that recipe; its tooltip shows the type, the required altar tier and the blood cost.$(br2)$(thing)Shift + right click$() clears an encoded pattern.$(br2)Alchemy table recipes that need a $(item)Blood Orb$() are not supported."
+    }
+  ]
+}

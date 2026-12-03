@@ -1,0 +1,6 @@
+{
+  "name": "Автоматизация ME",
+  "description": "Blood Magic встречает $(item)Applied Energistics 2$(). Здесь описаны машины $(blood)BloodMagic AE2 Addition$(), которые позволяют ME-сети самой крафтить рецепты алтаря и алхимического стола.",
+  "icon": "bmaddon:blood_altar_assembler",
+  "sortnum": 90
+}

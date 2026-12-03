@@ -1,0 +1,37 @@
+{
+  "name": "Улучшения сборщика",
+  "icon": "bmaddon:blood_altar_tier_card_2",
+  "category": "bloodmagic:bmaddon_me_automation",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Сборщик принимает такие карты:$(li)$(item)Карты кровавого алтаря II-V$(): повышают уровень алтаря. Учитывается только самая высокая.$(li)$(item)Карта ускорения AE2$(): до 4 штук, крафт быстрее.$(li)$(item)Кровавая карта скорости$(): считается за четыре карты ускорения и может превысить обычный предел.$(li)$(item)Карта параллельной обработки$(): несколько крафтов одновременно."
+    },
+    {
+      "type": "bloodmagic:2x_crafting_altar",
+      "a.recipe": "bmaddon:bloodmagic/altar/blood_altar_tier_card_2",
+      "b.recipe": "bmaddon:bloodmagic/altar/blood_altar_tier_card_3",
+      "a.heading": "Карта кровавого алтаря II",
+      "b.heading": "Карта кровавого алтаря III"
+    },
+    {
+      "type": "bloodmagic:2x_crafting_altar",
+      "a.recipe": "bmaddon:bloodmagic/altar/blood_altar_tier_card_4",
+      "b.recipe": "bmaddon:bloodmagic/altar/blood_altar_tier_card_5",
+      "a.heading": "Карта кровавого алтаря IV",
+      "b.heading": "Карта кровавого алтаря V"
+    },
+    {
+      "type": "bloodmagic:2x_crafting_altar",
+      "a.recipe": "bmaddon:bloodmagic/altar/blood_magic_speed_card",
+      "b.recipe": "bmaddon:bloodmagic/altar/blood_altar_parallel_card",
+      "a.heading": "Кровавая карта скорости",
+      "b.heading": "Карта параллельной обработки кровавого сборщика"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Чем быстрее крафт, тем больше энергии AE он тратит за тик."
+    }
+  ]
+}

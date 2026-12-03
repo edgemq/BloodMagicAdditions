@@ -1,0 +1,21 @@
+{
+  "name": "Life Essence Cells",
+  "icon": "bmaddon:life_essence_storage_cell_1m",
+  "category": "bloodmagic:bmaddon_me_automation",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(item)Life Essence Storage Cells$() are ME fluid cells that accept $(blood)only Life Essence$(). They continue the AE2 sizes: $(thing)1M, 4M, 16M, 64M, 128M, 256M, 1024M and 2048M$(), where 1M is one million bytes.$(br2)One byte holds 8 buckets, so even a 1M cell stores eight million buckets."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "bmaddon:cells/life_essence_cell_component_1m",
+      "recipe2": "bmaddon:cells/life_essence_storage_cell_1m"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Each component is built from the previous one around an $(item)Engineering Processor$(). The slates set the pace: $(item)Imbued$() for 1M-4M, $(item)Demonic$() for 16M-64M, $(item)Ethereal$() from 128M.$(br2)Combine a component with an $(item)ME Fluid Cell Housing$() to get the cell. An empty cell can be taken apart with $(thing)Shift + right click$()."
+    }
+  ]
+}

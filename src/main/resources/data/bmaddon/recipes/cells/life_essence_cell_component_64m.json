@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SPS",
+    "PXP",
+    "SPS"
+  ],
+  "key": {
+    "S": {
+      "item": "bloodmagic:demonslate"
+    },
+    "P": {
+      "item": "bmaddon:life_essence_cell_component_16m"
+    },
+    "X": {
+      "item": "ae2:engineering_processor"
+    }
+  },
+  "result": {
+    "item": "bmaddon:life_essence_cell_component_64m"
+  }
+}

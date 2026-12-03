@@ -1,0 +1,16 @@
+{
+  "name": "Why can't it craft?",
+  "icon": "bmaddon:craft_requirement",
+  "category": "bloodmagic:bmaddon_me_automation",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "When an assembler holds a pattern it cannot run, AE2 still lists the item as craftable, and the $(thing)crafting plan$() explains the problem as a missing $(item)requirement$():$(li)$(blood)Requires Blood Altar Tier N$(): insert a Tier Card N or higher.$(li)$(blood)Recipe disabled by modpack$(): the recipe is blocked by the pack's recipe filter."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "These requirements are not real items and can't be obtained. They only tell you what the assembler needs.$(br2)Missing $(blood)Life Essence$() is shown the same way: as the fluid itself under $(thing)Missing$()."
+    }
+  ]
+}

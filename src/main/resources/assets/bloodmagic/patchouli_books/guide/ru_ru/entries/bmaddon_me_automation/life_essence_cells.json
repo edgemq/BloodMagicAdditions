@@ -1,0 +1,21 @@
+{
+  "name": "Ячейки эссенции",
+  "icon": "bmaddon:life_essence_storage_cell_1m",
+  "category": "bloodmagic:bmaddon_me_automation",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(item)Ячейки Жизненной эссенции$() - жидкостные ME-ячейки, которые принимают $(blood)только Жизненную эссенцию$(). Они продолжают размеры AE2: $(thing)1M, 4M, 16M, 64M, 128M, 256M, 1024M и 2048M$(), где 1M - миллион байт.$(br2)Один байт вмещает 8 вёдер, так что даже ячейка 1M хранит восемь миллионов вёдер."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "bmaddon:cells/life_essence_cell_component_1m",
+      "recipe2": "bmaddon:cells/life_essence_storage_cell_1m"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Каждый компонент собирается из предыдущего вокруг $(item)Инженерного процессора$(). Темп задают скрижали: $(item)Пропитанная$() для 1M-4M, $(item)Демоническая$() для 16M-64M, $(item)Эфирная$() начиная со 128M.$(br2)Соедините компонент с $(item)Корпусом жидкостной ME-ячейки$(), чтобы получить ячейку. Пустую ячейку можно разобрать через $(thing)Shift + ПКМ$()."
+    }
+  ]
+}

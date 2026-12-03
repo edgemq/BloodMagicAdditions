@@ -65,8 +65,8 @@ public class BloodAltarAssemblerScreen extends AEBaseScreen<BloodAltarAssemblerM
         }
 
         /*
-         * renderSlot работает в GUI-relative координатах.
-         * Поэтому используем slot.x / slot.y напрямую.
+         * renderSlot works in GUI-relative coordinates,
+         * so slot.x / slot.y are used directly.
          */
         int x = slot.x;
         int y = slot.y;

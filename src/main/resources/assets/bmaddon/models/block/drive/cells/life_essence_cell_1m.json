@@ -1,0 +1,6 @@
+{
+  "parent": "ae2:block/drive/drive_cell",
+  "textures": {
+    "cell": "bmaddon:block/drive/cells/life_essence_cell_1m"
+  }
+}

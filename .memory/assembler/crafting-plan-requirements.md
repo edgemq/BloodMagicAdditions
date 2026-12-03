@@ -1,0 +1,6 @@
+# Причина «не крафтится» в окне заказа AE2
+Этап: реализован (1.0.4+).
+Контекст: AE2 не даёт аддонам свой текст ошибки в плане крафта; без паттерна предмет просто «не крафтится».
+Решение: если рецепт нельзя выполнить (тир, фильтр), паттерн отдаётся с лишним входом — NBT-маркером `bmaddon:craft_requirement`. AE2 показывает его в «Не хватает». Маркер входит в equals паттерна, чтобы не склеиться с рабочим паттерном другого сборщика; pushPattern такие паттерны отклоняет. Отключается `showRequirementsInCraftingPlan`. Клиентский миксин CraftConfirmScreenMixin (наследует AEBaseScreen ради protected setTextContent) находит маркеры среди missing, берёт самый серьёзный (запрет > больший тир) и пишет «⚠ <предмет>: <причина>»; предмет хранится в NBT маркера (Output) в строку `cpu_status` вместо «Неполный план» — без сетевых пакетов. Нехватку LE AE2 показывает сам (LE — жидкий вход паттерна).
+Ограничение: если для предмета несколько паттернов и все не работают, AE2 пишет недостающим сам предмет, а не маркер.
+Связи: mixin/client/CraftConfirmScreenMixin.java, item/CraftRequirementItem.java, ae2/BloodAltarPatternDetails.java#withRequirement, blockentity/BloodAltarAssemblerBlockEntity.java#applyRequirements
