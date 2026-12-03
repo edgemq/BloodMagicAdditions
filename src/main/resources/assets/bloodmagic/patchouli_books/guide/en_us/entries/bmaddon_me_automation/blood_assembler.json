@@ -1,0 +1,22 @@
+{
+  "name": "Blood Assembler",
+  "icon": "bmaddon:blood_altar_assembler",
+  "category": "bloodmagic:bmaddon_me_automation",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The $(item)Blood Assembler$() is an AE2 crafting machine. Connect it to your network, insert $(item)Blood Patterns$() and it will offer their recipes to the crafting system, just like a Molecular Assembler or Pattern Provider."
+    },
+    {
+      "type": "bloodmagic:crafting_altar",
+      "heading": "Blood Assembler",
+      "recipe": "bmaddon:bloodmagic/altar/blood_altar_assembler",
+      "text": "Each craft takes the item inputs and the $(blood)Life Essence$() straight from ME storage, works for a while (consuming AE power) and returns the result to the network."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The assembler has no real altar inside, so its $(thing)altar tier$() comes from $(item)Tier Cards$(). Without cards it works as a tier I altar."
+    }
+  ]
+}

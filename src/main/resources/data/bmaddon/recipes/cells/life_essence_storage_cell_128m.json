@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ae2:fluid_cell_housing"
+    },
+    {
+      "item": "bmaddon:life_essence_cell_component_128m"
+    }
+  ],
+  "result": {
+    "item": "bmaddon:life_essence_storage_cell_128m"
+  }
+}

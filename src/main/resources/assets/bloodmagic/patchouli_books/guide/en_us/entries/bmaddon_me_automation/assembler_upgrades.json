@@ -1,0 +1,37 @@
+{
+  "name": "Assembler Upgrades",
+  "icon": "bmaddon:blood_altar_tier_card_2",
+  "category": "bloodmagic:bmaddon_me_automation",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The assembler accepts these cards:$(li)$(item)Tier Cards II-V$(): raise the altar tier. Only the highest card counts.$(li)$(item)AE2 Speed Card$(): up to 4, faster crafts.$(li)$(item)Blood Speed Card$(): counts as four speed cards and can go past the normal limit.$(li)$(item)Parallel Processing Card$(): several crafts at once."
+    },
+    {
+      "type": "bloodmagic:2x_crafting_altar",
+      "a.recipe": "bmaddon:bloodmagic/altar/blood_altar_tier_card_2",
+      "b.recipe": "bmaddon:bloodmagic/altar/blood_altar_tier_card_3",
+      "a.heading": "Blood Altar Tier Card II",
+      "b.heading": "Blood Altar Tier Card III"
+    },
+    {
+      "type": "bloodmagic:2x_crafting_altar",
+      "a.recipe": "bmaddon:bloodmagic/altar/blood_altar_tier_card_4",
+      "b.recipe": "bmaddon:bloodmagic/altar/blood_altar_tier_card_5",
+      "a.heading": "Blood Altar Tier Card IV",
+      "b.heading": "Blood Altar Tier Card V"
+    },
+    {
+      "type": "bloodmagic:2x_crafting_altar",
+      "a.recipe": "bmaddon:bloodmagic/altar/blood_magic_speed_card",
+      "b.recipe": "bmaddon:bloodmagic/altar/blood_altar_parallel_card",
+      "a.heading": "Blood Speed Card",
+      "b.heading": "Blood Assembler Parallel Processing Card"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Faster crafts draw more AE power per tick."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "bmaddon:item/life_essence_storage_cell_1024m",
+    "layer1": "ae2:item/storage_cell_led"
+  }
+}

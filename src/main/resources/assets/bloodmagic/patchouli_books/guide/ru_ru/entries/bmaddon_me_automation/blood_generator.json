@@ -1,0 +1,23 @@
+{
+  "name": "Генератор крови",
+  "icon": "bmaddon:blood_generator",
+  "category": "bloodmagic:bmaddon_me_automation",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "bmaddon:blood_generator",
+      "text": "$(item)Генератор крови$() превращает $(thing)Forge Energy$() в $(blood)Жизненную эссенцию$(). Подайте FE от любого источника, и он заполнит внутренний бак эссенцией.$(br2)Если это включено в конфиге, он сам выталкивает жидкость в соседние баки и трубы - например, прямо в $(item)ME-интерфейс$() или шину хранения."
+    },
+    {
+      "type": "bloodmagic:crafting_soulforge",
+      "heading": "Адская кузня",
+      "recipe": "bmaddon:bloodmagic/soulforge/blood_generator",
+      "text": "Кузня сплавляет $(item)Приёмщик энергии$() с $(item)Руной жертвоприношения$(): в самоцвете должно быть не меньше $(raw)200$() сырой воли, из них сгорает $(raw)60$()."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Эссенцию из ME-сети потребляет $(item)Кровавый сборщик$(). Держите запас: если крови не хватит, в плане крафта появится $(blood)Жизненная эссенция$() в списке $(thing)Не хватает$()."
+    }
+  ]
+}

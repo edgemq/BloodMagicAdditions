@@ -1,19 +1,24 @@
 package com.edgemq.bmaddon.event;
 
+import appeng.api.client.StorageCellModels;
 import appeng.api.crafting.PatternDetailsHelper;
 import appeng.api.upgrades.Upgrades;
 import appeng.core.definitions.AEItems;
+import appeng.core.localization.GuiText;
 import com.edgemq.bmaddon.BMAddon;
 import com.edgemq.bmaddon.ae2.BloodAltarPatternDecoder;
 import com.edgemq.bmaddon.blockentity.BloodAltarAssemblerBlockEntity;
 import com.edgemq.bmaddon.config.BMAddonCommonConfig;
 import com.edgemq.bmaddon.network.BMAddonNetwork;
+import com.edgemq.bmaddon.recipefilter.RecipeFilter;
+import com.edgemq.bmaddon.registry.BMAddonCells;
 import com.edgemq.bmaddon.registry.BMAddonItems;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.config.ModConfigEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.server.ServerLifecycleHooks;
 
 @Mod.EventBusSubscriber(
         modid = BMAddon.MODID,
@@ -33,6 +38,7 @@ public final class BMAddonModEvents {
 
             if (!registeredUpgrades) {
                 registerBloodAltarAssemblerUpgrades();
+                registerLifeEssenceCells();
                 registeredUpgrades = true;
             }
         });
@@ -53,9 +59,21 @@ public final class BMAddonModEvents {
         Upgrades.add(BMAddonItems.BLOOD_ALTAR_PARALLEL_CARD.get(), BMAddonItems.BLOOD_ALTAR_ASSEMBLER.get(), 4);
     }
 
+    /**
+     * Drive models and allowed cards for the cells. A cell holds a single type (Life Essence),
+     * so inverter and distribution cards are pointless and only the overflow (void) card is allowed.
+     */
+    private static void registerLifeEssenceCells() {
+        for (BMAddonCells.CellEntry entry : BMAddonCells.entries()) {
+            StorageCellModels.registerModel(entry.cell().get(), entry.driveModel());
+            Upgrades.add(AEItems.VOID_CARD, entry.cell().get(), 1, GuiText.StorageCells.getTranslationKey());
+        }
+    }
+
     @SubscribeEvent
     public static void onConfigLoading(ModConfigEvent.Loading event) {
         if (isOurCommonConfig(event.getConfig())) {
+            RecipeFilter.invalidateConfigCache();
             BMAddonNetwork.sendConfigToAllPlayers();
         }
     }
@@ -63,7 +81,15 @@ public final class BMAddonModEvents {
     @SubscribeEvent
     public static void onConfigReloading(ModConfigEvent.Reloading event) {
         if (isOurCommonConfig(event.getConfig())) {
+            RecipeFilter.invalidateConfigCache();
             BMAddonNetwork.sendConfigToAllPlayers();
+
+            // The config is reloaded on the file watcher thread, so patterns are refreshed on the server thread.
+            var server = ServerLifecycleHooks.getCurrentServer();
+
+            if (server != null) {
+                server.execute(BloodAltarAssemblerBlockEntity::refreshAllCraftingProviders);
+            }
         }
     }
 

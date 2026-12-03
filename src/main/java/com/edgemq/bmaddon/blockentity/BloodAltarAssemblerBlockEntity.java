@@ -29,6 +29,8 @@ import com.edgemq.bmaddon.ae2.BloodMagicPatternKind;
 import com.edgemq.bmaddon.config.BMAddonCommonConfig;
 import com.edgemq.bmaddon.item.BloodAltarPatternItem;
 import com.edgemq.bmaddon.item.BloodMagicSpeedCardItem;
+import com.edgemq.bmaddon.item.CraftRequirementItem;
+import com.edgemq.bmaddon.recipefilter.RecipeFilter;
 import com.edgemq.bmaddon.menu.BloodAltarAssemblerMenu;
 import com.edgemq.bmaddon.registry.BMAddonBlockEntities;
 import com.edgemq.bmaddon.registry.BMAddonItems;
@@ -51,8 +53,11 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Set;
+import java.util.WeakHashMap;
 
 public class BloodAltarAssemblerBlockEntity extends AENetworkInvBlockEntity implements MenuProvider, IUpgradeableObject, IPowerChannelState, ICraftingProvider, IGridTickable {
     public static final ResourceLocation INV_PATTERNS = new ResourceLocation(BMAddon.MODID, "blood_altar_assembler_patterns");
@@ -93,6 +98,9 @@ public class BloodAltarAssemblerBlockEntity extends AENetworkInvBlockEntity impl
     );
 
     private final List<ActiveCraft> activeCrafts = new ArrayList<>();
+
+    /** Assemblers loaded on the server, so their patterns can be refreshed after /reload or a config change. */
+    private static final Set<BloodAltarAssemblerBlockEntity> LOADED = Collections.newSetFromMap(new WeakHashMap<>());
 
     private boolean powered;
 
@@ -316,11 +324,70 @@ public class BloodAltarAssemblerBlockEntity extends AENetworkInvBlockEntity impl
             }
 
             BloodAltarPatternDetails.create(level, patternStack)
-                    .filter(details -> canCraftRecipeTier(details.getMinimumTier()))
+                    .map(this::applyRequirements)
                     .ifPresent(availablePatterns::add);
         }
 
         return availablePatterns;
+    }
+
+    /**
+     * If the recipe cannot be run, the pattern is either hidden or (by default) exposed to AE2
+     * with an extra marker input, so the crafting plan shows the reason under "Missing".
+     */
+    @Nullable
+    private BloodAltarPatternDetails applyRequirements(BloodAltarPatternDetails details) {
+        CraftRequirementItem.Reason reason = getUnmetRequirement(details);
+
+        if (reason == null) {
+            return details;
+        }
+
+        if (!BMAddonCommonConfig.SHOW_REQUIREMENTS_IN_CRAFTING_PLAN.get()) {
+            return null;
+        }
+
+        GenericStack primaryOutput = details.getPrimaryOutput();
+        ItemStack output = primaryOutput != null && primaryOutput.what() instanceof appeng.api.stacks.AEItemKey outputKey
+                ? outputKey.toStack()
+                : ItemStack.EMPTY;
+
+        var key = CraftRequirementItem.createKey(reason, getRequiredAltarTier(details.getMinimumTier()), output);
+
+        return key == null ? null : details.withRequirement(key);
+    }
+
+    @Nullable
+    private CraftRequirementItem.Reason getUnmetRequirement(BloodAltarPatternDetails details) {
+        if (!RecipeFilter.isAllowed(details.getKind(), details.getRecipeId())) {
+            return CraftRequirementItem.Reason.RECIPE_FORBIDDEN;
+        }
+
+        if (!canCraftRecipeTier(details.getMinimumTier())) {
+            return CraftRequirementItem.Reason.ALTAR_TIER;
+        }
+
+        return null;
+    }
+
+    /** Blood Magic recipes store the tier zero-based, tier cards are one-based. */
+    private static int getRequiredAltarTier(int recipeMinimumTier) {
+        return recipeMinimumTier + 1;
+    }
+
+    /** Refreshes the patterns of every loaded assembler (after a datapack /reload or a config change). */
+    public static void refreshAllCraftingProviders() {
+        List<BloodAltarAssemblerBlockEntity> snapshot;
+
+        synchronized (LOADED) {
+            snapshot = List.copyOf(LOADED);
+        }
+
+        for (BloodAltarAssemblerBlockEntity assembler : snapshot) {
+            if (!assembler.isRemoved()) {
+                assembler.refreshCraftingProvider();
+            }
+        }
     }
 
     @Override
@@ -353,7 +420,15 @@ public class BloodAltarAssemblerBlockEntity extends AENetworkInvBlockEntity impl
             return false;
         }
 
+        if (bloodMagicPatternDetails.hasUnmetRequirement()) {
+            return false;
+        }
+
         if (!canCraftRecipeTier(bloodMagicPatternDetails.getMinimumTier())) {
+            return false;
+        }
+
+        if (!RecipeFilter.isAllowed(kind, recipeId)) {
             return false;
         }
 
@@ -659,8 +734,33 @@ public class BloodAltarAssemblerBlockEntity extends AENetworkInvBlockEntity impl
     @Override
     public void onReady() {
         super.onReady();
+
+        if (level != null && !level.isClientSide()) {
+            synchronized (LOADED) {
+                LOADED.add(this);
+            }
+        }
+
         refreshCraftingProvider();
         alertTickManager();
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+
+        synchronized (LOADED) {
+            LOADED.remove(this);
+        }
+    }
+
+    @Override
+    public void onChunkUnloaded() {
+        super.onChunkUnloaded();
+
+        synchronized (LOADED) {
+            LOADED.remove(this);
+        }
     }
 
     @Override
@@ -743,7 +843,7 @@ public class BloodAltarAssemblerBlockEntity extends AENetworkInvBlockEntity impl
     @Override
     public void addAdditionalDrops(Level level, BlockPos pos, List<ItemStack> drops) {
         /*
-         * Не вызываем super.addAdditionalDrops(...), иначе patternInventory может выпасть дважды.
+         * super.addAdditionalDrops(...) is not called, otherwise patternInventory could drop twice.
          */
 
         for (int slot = 0; slot < patternInventory.size(); slot++) {
@@ -761,7 +861,7 @@ public class BloodAltarAssemblerBlockEntity extends AENetworkInvBlockEntity impl
         }
 
         /*
-         * Активные крафты специально не дропаем.
+         * Active crafts are intentionally not dropped.
          */
     }
 

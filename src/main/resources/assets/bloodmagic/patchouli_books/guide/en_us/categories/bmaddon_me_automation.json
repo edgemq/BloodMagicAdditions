@@ -1,0 +1,6 @@
+{
+  "name": "ME Automation",
+  "description": "Blood Magic meets $(item)Applied Energistics 2$(). These pages describe the machines of the $(blood)BloodMagic AE2 Addition$() that let an ME network craft altar and alchemy recipes on its own.",
+  "icon": "bmaddon:blood_altar_assembler",
+  "sortnum": 90
+}

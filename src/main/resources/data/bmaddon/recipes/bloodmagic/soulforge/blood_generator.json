@@ -1,0 +1,20 @@
+{
+  "type": "bloodmagic:soulforge",
+  "input0": {
+    "item": "ae2:energy_acceptor"
+  },
+  "input1": {
+    "item": "bloodmagic:infusedslate"
+  },
+  "input2": {
+    "item": "bloodmagic:lavacrystal"
+  },
+  "input3": {
+    "item": "bloodmagic:sacrificerune"
+  },
+  "minimumDrain": 200.0,
+  "drain": 60.0,
+  "output": {
+    "item": "bmaddon:blood_generator"
+  }
+}

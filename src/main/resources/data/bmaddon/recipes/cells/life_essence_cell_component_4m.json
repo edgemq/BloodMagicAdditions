@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SPS",
+    "PXP",
+    "SPS"
+  ],
+  "key": {
+    "S": {
+      "item": "bloodmagic:infusedslate"
+    },
+    "P": {
+      "item": "bmaddon:life_essence_cell_component_1m"
+    },
+    "X": {
+      "item": "ae2:engineering_processor"
+    }
+  },
+  "result": {
+    "item": "bmaddon:life_essence_cell_component_4m"
+  }
+}

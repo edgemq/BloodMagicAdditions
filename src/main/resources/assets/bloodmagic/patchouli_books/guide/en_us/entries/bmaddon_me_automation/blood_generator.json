@@ -1,0 +1,23 @@
+{
+  "name": "Blood Generator",
+  "icon": "bmaddon:blood_generator",
+  "category": "bloodmagic:bmaddon_me_automation",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "bmaddon:blood_generator",
+      "text": "The $(item)Blood Generator$() turns $(thing)Forge Energy$() into $(blood)Life Essence$(). Feed it FE from any power source and it fills an internal tank with Life Essence.$(br2)If enabled in the config, it pushes the fluid into adjacent tanks or pipes on its own - for example straight into an $(item)ME Interface$() or storage bus."
+    },
+    {
+      "type": "bloodmagic:crafting_soulforge",
+      "heading": "Hellfire Forge",
+      "recipe": "bmaddon:bloodmagic/soulforge/blood_generator",
+      "text": "Forging the generator binds an $(item)Energy Acceptor$() to a $(item)Rune of Sacrifice$(): the forge needs at least $(raw)200$() Raw Will in its gem and burns $(raw)60$() of it."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Life Essence stored in your ME network is what the $(item)Blood Assembler$() drinks. Keep a healthy reserve: an order that runs out of blood shows $(blood)Life Essence$() under $(thing)Missing$() in the crafting plan."
+    }
+  ]
+}

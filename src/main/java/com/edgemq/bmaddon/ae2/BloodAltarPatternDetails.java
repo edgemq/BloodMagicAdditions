@@ -30,6 +30,8 @@ public final class BloodAltarPatternDetails implements IPatternDetails {
     private final GenericStack[] outputs;
     private final int minimumTier;
     private final int baseCraftTimeTicks;
+    @Nullable
+    private final AEItemKey requirement;
 
     private BloodAltarPatternDetails(
             BloodMagicPatternKind kind,
@@ -40,6 +42,20 @@ public final class BloodAltarPatternDetails implements IPatternDetails {
             int minimumTier,
             int baseCraftTimeTicks
     ) {
+        this(kind, recipeId, definition, inputs, outputs, minimumTier, baseCraftTimeTicks, null);
+    }
+
+    private BloodAltarPatternDetails(
+            BloodMagicPatternKind kind,
+            ResourceLocation recipeId,
+            AEItemKey definition,
+            IInput[] inputs,
+            GenericStack[] outputs,
+            int minimumTier,
+            int baseCraftTimeTicks,
+            @Nullable AEItemKey requirement
+    ) {
+        this.requirement = requirement;
         this.kind = kind;
         this.recipeId = recipeId;
         this.definition = definition;
@@ -170,8 +186,8 @@ public final class BloodAltarPatternDetails implements IPatternDetails {
         }
 
         /*
-         * Время RecipeAlchemyTable#getTicks() специально не используем.
-         * Алхимический стол теперь крафтится по общему времени сборщика из конфига.
+         * RecipeAlchemyTable#getTicks() is intentionally ignored.
+         * Alchemy Table recipes use the assembler's common craft time from the config.
          */
         return Optional.of(new BloodAltarPatternDetails(
                 BloodMagicPatternKind.ALCHEMY_TABLE,
@@ -182,6 +198,32 @@ public final class BloodAltarPatternDetails implements IPatternDetails {
                 recipe.getMinimumTier(),
                 0
         ));
+    }
+
+    /**
+     * Returns a copy of this pattern with an extra, unobtainable marker input.
+     * AE2 then lists the marker under "Missing" in the crafting plan.
+     */
+    public BloodAltarPatternDetails withRequirement(AEItemKey requirementKey) {
+        IInput[] extendedInputs = new IInput[inputs.length + 1];
+        System.arraycopy(inputs, 0, extendedInputs, 0, inputs.length);
+        extendedInputs[inputs.length] = new RequirementInput(new GenericStack(requirementKey, 1));
+
+        return new BloodAltarPatternDetails(
+                kind,
+                recipeId,
+                definition,
+                extendedInputs,
+                outputs,
+                minimumTier,
+                baseCraftTimeTicks,
+                requirementKey
+        );
+    }
+
+    /** {@code true} if this pattern only explains a problem: the assembler cannot run it. */
+    public boolean hasUnmetRequirement() {
+        return requirement != null;
     }
 
     @Nullable
@@ -326,12 +368,36 @@ public final class BloodAltarPatternDetails implements IPatternDetails {
                 && minimumTier == other.minimumTier
                 && baseCraftTimeTicks == other.baseCraftTimeTicks
                 && Objects.equals(recipeId, other.recipeId)
+                && Objects.equals(requirement, other.requirement)
                 && Objects.equals(getPrimaryOutput(), other.getPrimaryOutput());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(kind, recipeId, minimumTier, baseCraftTimeTicks, getPrimaryOutput());
+        return Objects.hash(kind, recipeId, minimumTier, baseCraftTimeTicks, requirement, getPrimaryOutput());
+    }
+
+    private record RequirementInput(GenericStack requirementStack) implements IInput {
+        @Override
+        public GenericStack[] getPossibleInputs() {
+            return new GenericStack[]{requirementStack};
+        }
+
+        @Override
+        public long getMultiplier() {
+            return 1;
+        }
+
+        @Override
+        public boolean isValid(AEKey input, Level level) {
+            return input.equals(requirementStack.what());
+        }
+
+        @Nullable
+        @Override
+        public AEKey getRemainingKey(AEKey template) {
+            return null;
+        }
     }
 
     private record BloodMagicItemInput(
