@@ -1,0 +1,26 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "neovitae:bmaddon_me_automation",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "description": "book.bmaddon.guide.bmaddon_me_automation.crafting_requirements.description",
+  "icon": {
+    "id": "bmaddon:craft_requirement"
+  },
+  "id": "neovitae:bmaddon_me_automation/crafting_requirements",
+  "name": "book.bmaddon.guide.bmaddon_me_automation.crafting_requirements.name",
+  "sort_number": 4,
+  "x": 4,
+  "y": 2,
+  "parents": [
+    {
+      "entry": "neovitae:bmaddon_me_automation/assembler_upgrades"
+    }
+  ]
+}

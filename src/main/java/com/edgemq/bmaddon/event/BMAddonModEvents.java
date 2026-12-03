@@ -1,5 +1,10 @@
 package com.edgemq.bmaddon.event;
 
+import appeng.core.localization.GuiText;
+import com.edgemq.bmaddon.recipefilter.RecipeFilter;
+import com.edgemq.bmaddon.registry.BMAddonCells;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
+
 import appeng.api.crafting.PatternDetailsHelper;
 import appeng.api.AECapabilities;
 import appeng.api.upgrades.Upgrades;
@@ -36,6 +41,7 @@ public final class BMAddonModEvents {
 
             if (!registeredUpgrades) {
                 registerBloodAltarAssemblerUpgrades();
+                registerLifeEssenceCells();
                 registeredUpgrades = true;
             }
         });
@@ -76,6 +82,7 @@ public final class BMAddonModEvents {
     @SubscribeEvent
     public static void onConfigLoading(ModConfigEvent.Loading event) {
         if (isOurCommonConfig(event.getConfig())) {
+            RecipeFilter.invalidateConfigCache();
             BMAddonNetwork.sendConfigToAllPlayers();
         }
     }
@@ -83,7 +90,25 @@ public final class BMAddonModEvents {
     @SubscribeEvent
     public static void onConfigReloading(ModConfigEvent.Reloading event) {
         if (isOurCommonConfig(event.getConfig())) {
+            RecipeFilter.invalidateConfigCache();
             BMAddonNetwork.sendConfigToAllPlayers();
+
+            // The config is reloaded on the file watcher thread, so patterns are refreshed on the server thread.
+            var server = ServerLifecycleHooks.getCurrentServer();
+
+            if (server != null) {
+                server.execute(BloodAltarAssemblerBlockEntity::refreshAllCraftingProviders);
+            }
+        }
+    }
+
+    /**
+     * Allowed cards for the cells (drive models are registered on the client). A cell holds a single type (Essentia Vitae),
+     * so inverter and distribution cards are pointless and only the overflow (void) card is allowed.
+     */
+    private static void registerLifeEssenceCells() {
+        for (BMAddonCells.CellEntry entry : BMAddonCells.entries()) {
+            Upgrades.add(AEItems.VOID_CARD, entry.cell().get(), 1, GuiText.StorageCells.getTranslationKey());
         }
     }
 

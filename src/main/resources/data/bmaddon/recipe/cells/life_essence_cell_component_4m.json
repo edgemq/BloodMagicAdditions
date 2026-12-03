@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SPS",
+    "PXP",
+    "SPS"
+  ],
+  "key": {
+    "S": "neovitae:tabula_animata",
+    "P": "bmaddon:life_essence_cell_component_1m",
+    "X": "ae2:engineering_processor"
+  },
+  "result": {
+    "id": "bmaddon:life_essence_cell_component_4m",
+    "count": 1
+  }
+}

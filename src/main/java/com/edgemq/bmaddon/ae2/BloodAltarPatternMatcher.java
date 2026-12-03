@@ -120,8 +120,8 @@ public final class BloodAltarPatternMatcher {
             int bloodMagicRecipeTierLimit
     ) {
         /*
-         * Обычный AE2 Processing Pattern предназначен для внешних машин.
-         * Crafting patterns, smithing patterns и прочие внутренние шаблоны сюда не пускаем.
+         * A regular AE2 processing pattern is meant for external machines.
+         * Crafting, smithing and other internal patterns are not accepted here.
          */
         if (!patternDetails.supportsPushInputsToExternalInventory()) {
             return Optional.empty();

@@ -1,0 +1,9 @@
+{
+  "type": "modonomicon:crafting_recipe",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "p1",
+  "sort_number": 1,
+  "recipe_id_1": "bmaddon:blood_altar_pattern"
+}

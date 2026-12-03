@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "DBD"
+  ],
+  "key": {
+    "A": "neovitae:rune_2_sacrifice_self",
+    "B": "neovitae:tabula_ampoule",
+    "C": "ae2:dense_energy_cell",
+    "D": "neovitae:rune_2_sacrifice"
+  },
+  "result": {
+    "id": "bmaddon:blood_generator",
+    "count": 1
+  }
+}

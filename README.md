@@ -70,6 +70,68 @@ The addon provides a custom pattern item for AE2. Encode it in the AE2 Pattern E
 | AE2 Speed Card | Native AE2 acceleration |
 | Tier Cards II-V | Unlock higher Ara Vitae recipe tiers |
 
+## Essentia Vitae Storage Cells
+
+ME fluid cells that store **only Essentia Vitae**, continuing the AE2 sizes:
+**1M, 4M, 16M, 64M, 128M, 256M, 1024M, 2048M** (1M = 1,000,000 bytes, 1 byte = 8 buckets).
+
+Components are crafted from the previous tier (starting from the AE2 256k component) with an Engineering Processor and NeoVitae slates
+(Tabula Animata → Tabula Spiritus → Tabula Aetherea). Cell = ME Fluid Cell Housing + component. Supports the Overflow Destruction (void) card.
+
+---
+
+## JEI Recipe Transfer
+
+AE2 has no JEI integration on this version, so BMAddon adds its own **+** button for Ara Vitae and Tabula Vitae recipes
+in the Pattern Encoding Terminal. Put a blank Blood Pattern into the terminal, press **+** in JEI, then **Encode**.
+
+---
+
+## Recipe Filter (for modpacks)
+
+Control which NeoVitae recipes the Ara Vitae Assembler may craft.
+
+**Rule format:** `[kind@]namespace:path`, where `*` matches anything and `kind` is `blood_altar` (Ara Vitae) or `alchemy_table` (Tabula Vitae).
+Examples: `neovitae:ara_vitae/blood_lantern`, `neovitae:alchemytable/*`, `alchemy_table@*`.
+
+### Config (`config/bmaddon-common.toml`)
+
+```toml
+[recipe_filter]
+enableBloodAltarRecipes = true
+enableAlchemyTableRecipes = true
+mode = "blacklist"          # or "whitelist" (empty whitelist = nothing allowed)
+recipes = ["neovitae:ara_vitae/blood_lantern"]
+showRequirementsInCraftingPlan = true
+```
+
+### Datapack: `data/<namespace>/bmaddon_recipe_filters/<name>.json`
+
+```json
+{ "replace": false, "deny": ["neovitae:ara_vitae/*_tool"], "allow": [] }
+```
+
+Deny always wins. Any `allow` rule turns on whitelist behaviour. Reloads with `/reload`.
+
+### KubeJS (`kubejs/server_scripts/bmaddon.js`)
+
+```js
+ServerEvents.highPriorityData(event => {
+  event.addJson('kubejs:bmaddon_recipe_filters/pack.json', {
+    deny: ['neovitae:alchemytable/*', 'blood_altar@neovitae:ara_vitae/blood_lantern']
+  })
+})
+```
+
+### Why can't it craft?
+
+If an assembler holds a pattern it can't run (altar tier too low, recipe filtered),
+the AE2 crafting plan shows the reason in place of "Partial plan", e.g.
+"⚠ Blood Lantern: needs Ara Vitae Tier III" or "recipe disabled by modpack".
+Set `showRequirementsInCraftingPlan = false` to hide such patterns instead.
+
+---
+
 ## Requirements
 
 ### NeoVitae 26.1.2 beta

@@ -1,0 +1,9 @@
+{
+  "type": "neovitae:ara_vitae_recipe",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "p5",
+  "sort_number": 5,
+  "recipe_id_1": "bmaddon:ara_vitae/blood_altar_parallel_card"
+}

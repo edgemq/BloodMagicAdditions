@@ -1,0 +1,26 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "neovitae:bmaddon_me_automation",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "description": "book.bmaddon.guide.bmaddon_me_automation.blood_patterns.description",
+  "icon": {
+    "id": "bmaddon:blood_altar_pattern"
+  },
+  "id": "neovitae:bmaddon_me_automation/blood_patterns",
+  "name": "book.bmaddon.guide.bmaddon_me_automation.blood_patterns.name",
+  "sort_number": 2,
+  "x": 4,
+  "y": 0,
+  "parents": [
+    {
+      "entry": "neovitae:bmaddon_me_automation/blood_assembler"
+    }
+  ]
+}

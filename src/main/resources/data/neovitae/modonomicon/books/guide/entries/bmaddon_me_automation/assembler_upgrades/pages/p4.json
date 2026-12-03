@@ -1,0 +1,9 @@
+{
+  "type": "neovitae:ara_vitae_recipe",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "p4",
+  "sort_number": 4,
+  "recipe_id_1": "bmaddon:ara_vitae/blood_magic_speed_card"
+}

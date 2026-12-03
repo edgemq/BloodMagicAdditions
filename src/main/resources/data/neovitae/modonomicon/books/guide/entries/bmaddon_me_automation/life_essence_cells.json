@@ -1,0 +1,26 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "neovitae:bmaddon_me_automation",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "description": "book.bmaddon.guide.bmaddon_me_automation.life_essence_cells.description",
+  "icon": {
+    "id": "bmaddon:life_essence_storage_cell_1m"
+  },
+  "id": "neovitae:bmaddon_me_automation/life_essence_cells",
+  "name": "book.bmaddon.guide.bmaddon_me_automation.life_essence_cells.name",
+  "sort_number": 5,
+  "x": 0,
+  "y": 2,
+  "parents": [
+    {
+      "entry": "neovitae:bmaddon_me_automation/blood_generator"
+    }
+  ]
+}

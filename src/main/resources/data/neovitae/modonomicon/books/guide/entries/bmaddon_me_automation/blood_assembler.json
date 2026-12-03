@@ -1,0 +1,26 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "neovitae:bmaddon_me_automation",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "description": "book.bmaddon.guide.bmaddon_me_automation.blood_assembler.description",
+  "icon": {
+    "id": "bmaddon:blood_altar_assembler"
+  },
+  "id": "neovitae:bmaddon_me_automation/blood_assembler",
+  "name": "book.bmaddon.guide.bmaddon_me_automation.blood_assembler.name",
+  "sort_number": 1,
+  "x": 2,
+  "y": 0,
+  "parents": [
+    {
+      "entry": "neovitae:bmaddon_me_automation/blood_generator"
+    }
+  ]
+}

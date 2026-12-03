@@ -1,0 +1,11 @@
+{
+  "type": "modonomicon:text",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "p1",
+  "sort_number": 1,
+  "show_title_separator": false,
+  "text": "book.bmaddon.guide.bmaddon_me_automation.crafting_requirements.more.text",
+  "title": ""
+}

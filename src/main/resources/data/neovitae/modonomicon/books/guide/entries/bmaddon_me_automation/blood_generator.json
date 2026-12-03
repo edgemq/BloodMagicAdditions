@@ -1,0 +1,21 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "neovitae:bmaddon_me_automation",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "description": "book.bmaddon.guide.bmaddon_me_automation.blood_generator.description",
+  "icon": {
+    "id": "bmaddon:blood_generator"
+  },
+  "id": "neovitae:bmaddon_me_automation/blood_generator",
+  "name": "book.bmaddon.guide.bmaddon_me_automation.blood_generator.name",
+  "sort_number": 0,
+  "x": 0,
+  "y": 0
+}

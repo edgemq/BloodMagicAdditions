@@ -10,7 +10,9 @@
     "PatternEncodingTermMenuMixin",
     "RestrictedInputSlotMixin"
   ],
-  "client": [],
+  "client": [
+    "client.CraftConfirmScreenMixin"
+  ],
   "server": [],
   "injectors": {
     "defaultRequire": 1

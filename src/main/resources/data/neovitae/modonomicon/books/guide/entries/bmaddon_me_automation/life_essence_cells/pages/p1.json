@@ -1,0 +1,10 @@
+{
+  "type": "modonomicon:crafting_recipe",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "p1",
+  "sort_number": 1,
+  "recipe_id_1": "bmaddon:cells/life_essence_cell_component_1m",
+  "recipe_id_2": "bmaddon:cells/life_essence_storage_cell_1m"
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SPS",
+    "SXS",
+    "SPS"
+  ],
+  "key": {
+    "S": "neovitae:tabula_aetherea",
+    "P": "bmaddon:life_essence_cell_component_1024m",
+    "X": "ae2:engineering_processor"
+  },
+  "result": {
+    "id": "bmaddon:life_essence_cell_component_2048m",
+    "count": 1
+  }
+}

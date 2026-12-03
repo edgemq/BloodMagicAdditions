@@ -1,0 +1,26 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "neovitae:bmaddon_me_automation",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "description": "book.bmaddon.guide.bmaddon_me_automation.assembler_upgrades.description",
+  "icon": {
+    "id": "bmaddon:blood_altar_tier_card_2"
+  },
+  "id": "neovitae:bmaddon_me_automation/assembler_upgrades",
+  "name": "book.bmaddon.guide.bmaddon_me_automation.assembler_upgrades.name",
+  "sort_number": 3,
+  "x": 2,
+  "y": 2,
+  "parents": [
+    {
+      "entry": "neovitae:bmaddon_me_automation/blood_assembler"
+    }
+  ]
+}

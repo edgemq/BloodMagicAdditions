@@ -1,0 +1,11 @@
+{
+  "type": "modonomicon:text",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "p2",
+  "sort_number": 2,
+  "title": "book.bmaddon.guide.bmaddon_me_automation.blood_assembler.tier.title",
+  "show_title_separator": true,
+  "text": "book.bmaddon.guide.bmaddon_me_automation.blood_assembler.tier.text"
+}

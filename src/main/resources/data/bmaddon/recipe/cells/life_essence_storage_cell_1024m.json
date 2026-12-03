@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "ae2:fluid_cell_housing",
+    "bmaddon:life_essence_cell_component_1024m"
+  ],
+  "result": {
+    "id": "bmaddon:life_essence_storage_cell_1024m",
+    "count": 1
+  }
+}

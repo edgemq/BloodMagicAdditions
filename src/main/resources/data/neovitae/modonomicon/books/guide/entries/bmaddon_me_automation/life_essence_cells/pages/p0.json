@@ -1,0 +1,11 @@
+{
+  "type": "modonomicon:text",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "p0",
+  "sort_number": 0,
+  "title": "book.bmaddon.guide.bmaddon_me_automation.life_essence_cells.intro.title",
+  "show_title_separator": true,
+  "text": "book.bmaddon.guide.bmaddon_me_automation.life_essence_cells.intro.text"
+}
