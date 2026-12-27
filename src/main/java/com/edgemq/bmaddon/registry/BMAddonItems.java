@@ -96,6 +96,7 @@ public final class BMAddonItems {
                         output.accept(BLOOD_ALTAR_TIER_CARD_2.get());
                         output.accept(BLOOD_ALTAR_TIER_CARD_3.get());
                         output.accept(BLOOD_ALTAR_TIER_CARD_4.get());
+                        output.accept(BLOOD_ALTAR_TIER_CARD_5.get());
                         output.accept(BLOOD_ALTAR_PARALLEL_CARD.get());
                         output.accept(BLOOD_MAGIC_SPEED_CARD.get());
 

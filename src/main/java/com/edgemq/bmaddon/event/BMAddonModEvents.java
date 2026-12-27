@@ -69,6 +69,7 @@ public final class BMAddonModEvents {
         Upgrades.add(BMAddonItems.BLOOD_ALTAR_TIER_CARD_2.get(), BMAddonItems.BLOOD_ALTAR_ASSEMBLER.get(), 1);
         Upgrades.add(BMAddonItems.BLOOD_ALTAR_TIER_CARD_3.get(), BMAddonItems.BLOOD_ALTAR_ASSEMBLER.get(), 1);
         Upgrades.add(BMAddonItems.BLOOD_ALTAR_TIER_CARD_4.get(), BMAddonItems.BLOOD_ALTAR_ASSEMBLER.get(), 1);
+        Upgrades.add(BMAddonItems.BLOOD_ALTAR_TIER_CARD_5.get(), BMAddonItems.BLOOD_ALTAR_ASSEMBLER.get(), 1);
 
         Upgrades.add(AEItems.SPEED_CARD, BMAddonItems.BLOOD_ALTAR_ASSEMBLER.get(), 4);
         Upgrades.add(
