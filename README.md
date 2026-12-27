@@ -215,4 +215,6 @@ The jar appears in `build/libs`.
 
 Created by **edgemq**. Licensed under the [GNU GPL v3](LICENSE).
 
+Found a bug? Report it on the [issue tracker](https://github.com/edgemq/BloodMagicAdditions/issues).
+
 Thanks to the developers of Blood Magic and Applied Energistics 2. The storage cell textures are recolors of Applied Energistics 2 textures.
