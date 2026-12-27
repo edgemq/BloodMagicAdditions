@@ -95,6 +95,8 @@ ME fluid cells that store **only Life Essence**, continuing the AE2 sizes:
 Components are crafted from the previous tier (starting from the AE2 256k component) with an Engineering Processor and Blood Magic slates
 (Imbued → Demonic → Ethereal). Cell = ME Fluid Cell Housing + component. Supports the Overflow Destruction (void) card.
 
+At equal priority the network fills these cells with Life Essence before any other storage. A storage with a higher priority still goes first.
+
 ---
 
 # Recipe Filter (for modpacks)
