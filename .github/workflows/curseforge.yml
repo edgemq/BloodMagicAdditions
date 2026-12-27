@@ -1,0 +1,101 @@
+name: Publish to CurseForge
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to upload
+        required: true
+      dry_run:
+        description: Check everything without uploading
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  curseforge:
+    runs-on: ubuntu-latest
+    env:
+      PROJECT_ID: 1526330
+      API: https://minecraft.curseforge.com/api
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      DRY_RUN: ${{ inputs.dry_run || false }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+    steps:
+      - name: Upload the release jar
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          # Release tags start with the Minecraft version, e.g. 1.21.1-beta2
+          case "$TAG" in
+            1.20.1-*) game=1.20.1; loader=Forge;    magic=blood-magic ;;
+            1.21.1-*) game=1.21.1; loader=NeoForge; magic=neovitae ;;
+            26.1.2-*) game=26.1.2; loader=NeoForge; magic=neovitae ;;
+            *) echo "::error::Unknown Minecraft version in tag $TAG"; exit 1 ;;
+          esac
+
+          gh release download "$TAG" --pattern '*.jar' --dir jars
+          jars=(jars/*.jar)
+          if [ "${#jars[@]}" -ne 1 ]; then
+            echo "::error::Expected exactly one jar in the release, found ${#jars[@]}"
+            exit 1
+          fi
+
+          gh release view "$TAG" --json body,isPrerelease > release.json
+
+          for list in versions version-types; do
+            curl -fsS --retry 3 -H "X-Api-Token: $CURSEFORGE_TOKEN" "$API/game/$list" > "$list.json"
+          done
+
+          # The same version name exists for several version types, so the type is matched as well
+          version_id() {
+            jq -er --arg name "$1" --arg type "$2" --slurpfile types version-types.json '
+              [$types[0][] | select(.slug | test($type)) | .id] as $ids
+              | [.[] | select(.name == $name and (.gameVersionTypeID | IN($ids[]))) | .id]
+              | if length == 1 then .[0] else error("\($name): expected one ID, found \(.)") end
+            ' versions.json
+          }
+
+          game_id=$(version_id "$game" '^minecraft-')
+          loader_id=$(version_id "$loader" '^modloader$')
+          client_id=$(version_id Client '^environment$')
+          server_id=$(version_id Server '^environment$')
+
+          jq -n --slurpfile release release.json --arg magic "$magic" \
+            --argjson versions "[$game_id,$loader_id,$client_id,$server_id]" '{
+              changelog: $release[0].body,
+              changelogType: "markdown",
+              gameVersions: $versions,
+              releaseType: (if $release[0].isPrerelease then "beta" else "release" end),
+              relations: {projects: [
+                {slug: "applied-energistics-2", type: "requiredDependency"},
+                {slug: $magic, type: "requiredDependency"}
+              ]}
+            }' > metadata.json
+
+          echo "File: ${jars[0]}"
+          cat metadata.json
+
+          if [ "$DRY_RUN" = true ]; then
+            echo "Dry run, nothing was uploaded"
+            exit 0
+          fi
+
+          # No retries here: a repeated upload would create a duplicate file
+          status=$(curl -sS -o response.json -w '%{http_code}' \
+            -H "X-Api-Token: $CURSEFORGE_TOKEN" \
+            -F "metadata=<metadata.json;type=application/json" \
+            -F "file=@${jars[0]}" \
+            "$API/projects/$PROJECT_ID/upload-file")
+          cat response.json
+          if [ "$status" != 200 ]; then
+            echo "::error::CurseForge returned HTTP $status"
+            exit 1
+          fi
