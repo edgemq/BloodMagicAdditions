@@ -17,9 +17,6 @@ Other versions: [1.20.1](https://github.com/edgemq/BloodMagicAdditions/tree/1.20
 
 ---
 
-> [!NOTE]
-> This is a beta build. Please report problems on the [issue tracker](https://github.com/edgemq/BloodMagicAdditions/issues).
-
 Order Ara Vitae and Tabula Vitae items straight from your ME terminal. The addon makes Essentia Vitae from energy, stores it in your network and crafts with it, while altar tiers still matter.
 
 ```mermaid
@@ -222,5 +219,7 @@ The jar appears in `build/libs`.
 ## License and credits
 
 Created by **edgemq**, Chinese translation by [ChuijkYahus](https://github.com/ChuijkYahus). Licensed under the [GNU GPL v3](LICENSE).
+
+Found a bug? Report it on the [issue tracker](https://github.com/edgemq/BloodMagicAdditions/issues).
 
 Thanks to the developers of NeoVitae and Applied Energistics 2. The storage cell textures are recolors of Applied Energistics 2 textures.
