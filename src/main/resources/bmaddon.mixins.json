@@ -6,6 +6,9 @@
   "refmap": "bmaddon.refmap.json",
   "mixins": [
     "AnointmentApplyRecipeMixin",
+    "BasicCellInventoryMixin",
+    "DelegatingMEInventoryAccessor",
+    "NetworkStorageMixin",
     "PatternEncodingLogicMixin",
     "PatternEncodingTermMenuMixin",
     "RestrictedInputSlotMixin"

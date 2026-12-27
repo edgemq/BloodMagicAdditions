@@ -78,6 +78,8 @@ ME fluid cells that store **only Essentia Vitae**, continuing the AE2 sizes:
 Components are crafted from the previous tier (starting from the AE2 256k component) with an Engineering Processor and NeoVitae slates
 (Tabula Animata → Tabula Spiritus → Tabula Aetherea). Cell = ME Fluid Cell Housing + component. Supports the Overflow Destruction (void) card.
 
+At equal priority the network fills these cells with Essentia Vitae before any other storage. A storage with a higher priority still goes first.
+
 ---
 
 ## JEI Recipe Transfer
